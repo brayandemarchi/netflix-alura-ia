@@ -1,0 +1,230 @@
+/* Estilos inspirados na Netflix para a página de seleção de perfis */
+
+/* Estiliza o corpo da página */
+body {
+    /* Define o fundo preto */
+    background-color: #000;
+    /* Cor do texto branca */
+    color: #fff;
+    /* Fonte sans-serif */
+    font-family: Arial, sans-serif;
+    /* Remove margens e paddings padrão */
+    margin: 0;
+    padding: 0;
+    /* Altura total da viewport */
+    height: 100vh;
+}
+
+/* Estiliza o elemento main */
+main {
+    /* Usa flexbox para layout */
+    display: flex;
+    /* Direção vertical */
+    flex-direction: column;
+    /* Alinha itens ao centro horizontalmente */
+    align-items: center;
+    /* Alinha itens ao centro verticalmente */
+    justify-content: center;
+    /* Altura mínima da viewport */
+    min-height: 100vh;
+    /* Padding interno */
+    padding: 20px;
+}
+
+/* Estiliza o título h1 */
+h1 {
+    /* Tamanho da fonte grande para desktop */
+    font-size: 3.5rem;
+    /* Margem inferior */
+    margin-bottom: 2rem;
+    /* Alinhamento central */
+    text-align: center;
+}
+
+/* Estiliza a seção de perfis */
+.profiles {
+    /* Usa flexbox para layout */
+    display: flex;
+    /* Espaçamento entre itens para desktop */
+    gap: 3rem;
+    /* Permite quebra de linha */
+    flex-wrap: wrap;
+    /* Alinha itens ao centro */
+    justify-content: center;
+    /* Remove marcadores de lista */
+    list-style: none;
+}
+
+/* Estiliza cada perfil */
+.profile {
+    /* Usa flexbox para layout */
+    display: flex;
+    /* Direção vertical */
+    flex-direction: column;
+    /* Alinha itens ao centro */
+    align-items: center;
+    /* Cursor de ponteiro para indicar interatividade */
+    cursor: pointer;
+    /* Transição suave para transformações */
+    transition: transform 0.3s ease;
+}
+
+/* Estiliza o link do perfil */
+.profile a {
+    /* Remove decoração de texto */
+    text-decoration: none;
+    /* Herda cor */
+    color: inherit;
+    /* Usa flexbox */
+    display: flex;
+    /* Direção vertical */
+    flex-direction: column;
+    /* Alinha itens ao centro */
+    align-items: center;
+    /* Largura total */
+    width: 100%;
+}
+
+/* Estiliza o perfil no hover */
+.profile a:hover {
+    /* Aumenta o tamanho em 10% */
+    transform: scale(1.1);
+}
+
+/* Estiliza a imagem do perfil */
+.profile img {
+    /* Largura da imagem para desktop */
+    width: 180px;
+    /* Altura da imagem para desktop */
+    height: 180px;
+    /* Bordas arredondadas */
+    border-radius: 10px;
+    /* Ajusta a imagem ao container */
+    object-fit: cover;
+    /* Borda transparente */
+    border: 3px solid transparent;
+}
+
+/* Estiliza a imagem do perfil no hover */
+.profile a:hover img {
+    /* Borda branca no hover */
+    border-color: #fff;
+}
+
+/* Estiliza o parágrafo do perfil */
+.profile p {
+    /* Margem superior */
+    margin-top: 10px;
+    /* Tamanho da fonte */
+    font-size: 1.2rem;
+    /* Alinhamento central */
+    text-align: center;
+}
+
+/* Media query para telas menores que 900px */
+@media (max-width: 900px) {
+    /* Ajusta o tamanho da fonte do h1 */
+    h1 {
+        font-size: 2rem;
+    }
+    /* Define direção vertical e ajusta gap */
+    .profiles {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    /* Ajusta o tamanho das imagens */
+    .profile img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Estiliza o botão de alternância de tema */
+#theme-toggle {
+    /* Posicionamento absoluto */
+    position: absolute;
+    /* Topo */
+    top: 20px;
+    /* Direita */
+    right: 20px;
+    /* Largura */
+    width: 50px;
+    /* Altura */
+    height: 24px;
+    /* Fundo para dark mode */
+    background: #ccc;
+    /* Borda arredondada */
+    border-radius: 12px;
+    /* Sem borda */
+    border: none;
+    /* Cursor */
+    cursor: pointer;
+    /* Posição relativa para o pseudo-elemento */
+    position: relative;
+}
+
+/* Pseudo-elemento para o círculo do toggle */
+#theme-toggle::before {
+    /* Conteúdo com ícone da lua */
+    content: '🌙';
+    /* Tamanho da fonte */
+    font-size: 16px;
+    /* Posição absoluta */
+    position: absolute;
+    /* Topo */
+    top: 2px;
+    /* Esquerda */
+    left: 2px;
+    /* Largura */
+    width: 20px;
+    /* Altura */
+    height: 20px;
+    /* Fundo branco */
+    background: #fff;
+    /* Cor do texto preta */
+    color: #000;
+    /* Borda arredondada */
+    border-radius: 50%;
+    /* Transição suave */
+    transition: transform 0.3s;
+    /* Centralizar o ícone */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilos para light mode */
+.light-mode {
+    /* Fundo branco */
+    background-color: #fff;
+    /* Cor do texto preta */
+    color: #000;
+}
+
+.light-mode h1 {
+    /* Cor do título preta */
+    color: #000;
+}
+
+.light-mode .profile p {
+    /* Cor do texto dos perfis preta */
+    color: #000;
+}
+
+.light-mode .profile a:hover img {
+    /* Borda preta no hover */
+    border-color: #000;
+}
+
+.light-mode #theme-toggle {
+    /* Fundo preto para light mode */
+    background: #000;
+}
+
+/* Movimento do círculo para light mode */
+.light-mode #theme-toggle::before {
+    /* Translada para a direita */
+    transform: translateX(26px);
+    /* Ícone do sol */
+    content: '☀️';
+}
